@@ -1,0 +1,39 @@
+{
+ "week_of": "Example week",
+ "covers": "Fri to Thu (invented data)",
+ "headline": "6 things you might love, 2 only on Instagram",
+ "intro": "This is an invented example week. Start here: [a record listening night](#example-listening-night), [a free park walk](#example-park-walk) and [a pottery pop-up](#example-pottery-popup).",
+ "picks": ["example-listening-night", "example-park-walk", "example-pottery-popup"],
+ "notes": [
+  "Example data: every venue, price and link on this page is made up.",
+  "In a real run this line says what was checked and what couldn't be (for example Instagram signed out)."
+ ],
+ "groups": [
+  {"day": "Fri", "items": [
+   {"id": "example-listening-night", "title": "Record listening night", "when": "Fri 19:00", "where": "Example Café", "price": "$10", "free": false, "who": "both",
+    "why": "A small café turns its floor into a listening room for one night: one album, start to finish, lights low.",
+    "source": "@example_cafe on Instagram", "url": "https://example.com/listening-night", "instagram_only": true, "check": "", "pic": "records"},
+   {"id": "example-film", "title": "Outdoor film screening", "when": "Fri 20:30", "where": "Example Park", "price": "free, book ahead", "free": true, "who": "both",
+    "why": "A classic on a big screen under the trees, with blankets welcome and a short talk before it starts.",
+    "source": "Example events guide", "url": "https://example.com/film", "instagram_only": false, "check": "", "pic": "film"}
+  ]},
+  {"day": "Sat", "items": [
+   {"id": "example-pottery-popup", "title": "Pottery pop-up and open studio", "when": "Sat 10:00 to 15:00", "where": "Example Studio", "price": "free", "free": true, "who": "both",
+    "why": "Five makers open one shared studio for a day, with seconds for sale and a wheel you can try.",
+    "source": "@example_studio on Instagram", "url": "https://example.com/pottery", "instagram_only": true, "check": "", "pic": "clay"},
+   {"id": "example-play", "title": "A new two-hander play", "when": "Sat 19:30", "where": "Example Theatre", "price": "$20", "free": false, "who": "both",
+    "why": "A short new play in a forty-seat room, written by a local playwright in her first season.",
+    "source": "Example Theatre", "url": "https://example.com/play", "instagram_only": false, "check": "The page lists two different start times; check before you go.", "pic": "stage"}
+  ]},
+  {"day": "Sun", "items": [
+   {"id": "example-park-walk", "title": "Free guided park walk", "when": "Sun 09:00", "where": "Example Park gate", "price": "free", "free": true, "who": "both",
+    "why": "A volunteer guide walks the old trees and tells the story of each one, ending at a coffee cart.",
+    "source": "Example parks page", "url": "https://example.com/walk", "instagram_only": false, "check": "", "pic": "walk"}
+  ]},
+  {"day": "All week, at home", "items": [
+   {"id": "example-book", "title": "Read a short novel", "when": "Any evening", "where": "At home", "price": "free", "free": true, "who": "just you",
+    "why": "A short novel you can finish in two evenings, picked because it came up in your saved posts.",
+    "source": "Example library", "url": "https://example.com/book", "instagram_only": false, "check": "", "pic": "book"}
+  ]}
+ ]
+}
