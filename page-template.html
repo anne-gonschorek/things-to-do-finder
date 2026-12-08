@@ -1,0 +1,134 @@
+<title>Things to do this week</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* layout A (the picked layout): one column, a timeline by day, a small drawn picture beside each find */
+:root{
+  --bg:#eef1ec; --paper:#fbfcf8; --ink:#1f2a24; --muted:#4f5c55; --line:#d5ddd6;
+  --sea:#245d61; --free:#1f5e3a; --freebg:#dcefe2; --solo:#6e3a80; --solobg:#f1e6f5; --warn:#7a4a00; --warnbg:#fbf0d9;
+  --ig:#8a3a1c; --igbg:#fbe7da; --sky1:#bfe0e0; --sky2:#f5d9b8; --hill:#5f8f6b; --pick:#9c4424; --ink2:#2b2b2b;
+  --display:"Fraunces",Georgia,serif; --body:"Work Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141a17; --paper:#1d2520; --ink:#e7ede8; --muted:#b2c1b8; --line:#33403a;
+  --sea:#8ccfd2; --free:#9fe0b6; --freebg:#1f3a2a; --solo:#e0b8ee; --solobg:#3a2a42; --warn:#f3d08a; --warnbg:#3d3018;
+  --ig:#f6be9f; --igbg:#4a2a1c; --sky1:#2a4a52; --sky2:#5a4630; --hill:#3c6448; --pick:#f3ab88; --ink2:#0c0c0c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141a17; --paper:#1d2520; --ink:#e7ede8; --muted:#b2c1b8; --line:#33403a;
+  --sea:#8ccfd2; --free:#9fe0b6; --freebg:#1f3a2a; --solo:#e0b8ee; --solobg:#3a2a42; --warn:#f3d08a; --warnbg:#3d3018;
+  --ig:#f6be9f; --igbg:#4a2a1c; --sky1:#2a4a52; --sky2:#5a4630; --hill:#3c6448; --pick:#f3ab88; --ink2:#0c0c0c; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:640px;margin:0 auto;display:grid;gap:20px}
+header{display:grid;gap:4px}
+header small{color:var(--muted)}
+h1{font:700 1.9rem/1.15 var(--display);margin:0;text-wrap:balance}
+.intro{margin:0}
+.intro a{color:var(--sea);font-weight:600;text-underline-offset:2px}
+.item:target{outline:2px solid var(--pick);outline-offset:6px;border-radius:12px}
+.tl{display:grid}
+.day{display:grid;gap:14px;border-left:2px solid var(--line);padding:0 0 22px 14px;position:relative}
+.day::before{content:"";position:absolute;left:-6px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--sea)}
+.d{font:700 1.15rem/1.3 var(--display);color:var(--sea);margin:0}
+.item{display:grid;grid-template-columns:56px 1fr;gap:12px;min-width:0}
+.pic{display:block;height:56px;border-radius:12px;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2))}
+.pic svg{display:block;width:100%;height:100%}
+.txt{display:grid;gap:3px;min-width:0}
+.t{font:600 1.05rem/1.35 var(--body);margin:0}
+.m,.src{color:var(--muted)}
+.src a{color:inherit;text-underline-offset:2px}
+.why{color:var(--sea)}
+.check{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:2px 8px;justify-self:start}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-block:2px}
+.chip{font-size:.875rem;font-weight:600;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.chip.start{background:var(--pick);color:var(--paper);border-color:transparent}
+.chip.free{background:var(--freebg);color:var(--free);border-color:transparent}
+.chip.solo{background:var(--solobg);color:var(--solo);border-color:transparent}
+.chip.ig{background:var(--igbg);color:var(--ig);border-color:transparent;display:inline-flex;gap:6px;align-items:center}
+.chip.ig svg{width:26px;height:26px;margin:-4px 0 -4px -4px}
+.went{display:inline-flex;gap:8px;align-items:center;color:var(--muted);justify-self:start;padding-top:2px;cursor:pointer}
+.went input{width:20px;height:20px;accent-color:var(--sea)}
+.went:has(input:disabled){display:none}
+.went:has(input:checked){color:var(--free);font-weight:600}
+input:focus-visible,a:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+.ph{font:700 1.2rem/1.3 var(--display);margin:0}
+.picks{display:grid;gap:14px}
+.pick{grid-template-columns:1fr;gap:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.pick .pic{height:120px;border-radius:0}
+.pick .txt{padding:12px 14px 14px}
+.pick .t{font:700 1.2rem/1.3 var(--display)}
+footer{color:var(--muted);display:grid;gap:6px;border-top:1px solid var(--line);padding-top:14px}
+footer ul{margin:0;padding-left:18px}
+@media (prefers-reduced-motion:no-preference){.sprite{animation:bob 2.4s ease-in-out infinite}}
+@keyframes bob{50%{transform:translateY(-2px)}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sprite" viewBox="0 0 24 24"><g class="sprite"><circle cx="12" cy="13" r="8" fill="var(--ink2)"/><g stroke="var(--ink2)" stroke-width="1.6" stroke-linecap="round"><path d="M12 4v-2M5 7 3.5 5.5M19 7l1.5-1.5M3.5 13H2M20.5 13H22"/></g><circle cx="9.3" cy="12" r="2" fill="#fff"/><circle cx="14.7" cy="12" r="2" fill="#fff"/><circle cx="9.6" cy="12.3" r=".9" fill="#111"/><circle cx="15" cy="12.3" r=".9" fill="#111"/></g></symbol>
+    <symbol id="s-film" viewBox="0 0 160 100"><rect width="160" height="100" fill="var(--sky1)"/><circle cx="120" cy="26" r="12" fill="var(--sky2)"/><rect x="30" y="38" width="100" height="44" rx="4" fill="var(--paper)"/><rect x="36" y="44" width="88" height="32" fill="var(--sea)" opacity=".75"/><rect x="0" y="86" width="160" height="14" fill="var(--hill)"/></symbol>
+    <symbol id="s-art" viewBox="0 0 160 100"><rect width="160" height="100" fill="var(--sky2)"/><rect x="20" y="18" width="50" height="40" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><circle cx="45" cy="38" r="10" fill="var(--pick)"/><rect x="88" y="24" width="50" height="56" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><path d="M92 72l14-20 10 12 8-8 10 16z" fill="var(--hill)"/><rect x="0" y="88" width="160" height="12" fill="var(--line)"/></symbol>
+    <symbol id="s-walk" viewBox="0 0 160 100"><rect width="160" height="100" fill="var(--sky1)"/><path d="M0 70 40 40 70 60 110 22 160 64V100H0z" fill="var(--hill)"/><path d="M60 100c10-20 30-24 50-40" stroke="var(--paper)" stroke-width="4" fill="none" stroke-dasharray="6 6"/><circle cx="130" cy="20" r="10" fill="var(--sky2)"/></symbol>
+    <symbol id="s-clay" viewBox="0 0 160 100"><rect width="160" height="100" fill="var(--sky2)"/><ellipse cx="80" cy="80" rx="46" ry="10" fill="var(--line)"/><path d="M58 78c-6-22 4-38 22-38s28 16 22 38z" fill="var(--pick)"/><ellipse cx="80" cy="42" rx="14" ry="4" fill="var(--paper)"/></symbol>
+    <symbol id="s-trip" viewBox="0 0 160 100"><rect width="160" height="100" fill="var(--sky2)"/><path d="M0 80 30 44 52 64 86 20 120 58 140 40 160 60V100H0z" fill="var(--pick)" opacity=".8"/><path d="M0 90h160v10H0z" fill="var(--hill)"/><circle cx="34" cy="20" r="2" fill="var(--paper)"/><circle cx="70" cy="12" r="1.5" fill="var(--paper)"/><circle cx="130" cy="16" r="2" fill="var(--paper)"/></symbol>
+    <symbol id="s-home" viewBox="0 0 160 100"><rect width="160" height="100" fill="var(--sky1)"/><rect x="0" y="70" width="160" height="30" fill="var(--line)"/><rect x="40" y="26" width="80" height="48" rx="4" fill="var(--ink)"/><rect x="46" y="32" width="68" height="36" fill="var(--sky2)"/><path d="M50 64l14-16 10 10 12-14 22 20z" fill="var(--pick)"/></symbol>
+    <symbol id="s-music" viewBox="0 0 160 100"><rect width="160" height="100" fill="var(--sky1)"/><circle cx="40" cy="22" r="8" fill="var(--sky2)"/><path d="M0 76 50 60 110 66 160 56V100H0z" fill="var(--hill)"/><path d="M96 24v34" stroke="var(--ink)" stroke-width="3"/><ellipse cx="90" cy="60" rx="8" ry="6" fill="var(--ink)"/><path d="M96 24l16 6v6l-16-6z" fill="var(--ink)"/></symbol>
+    <symbol id="s-sea" viewBox="0 0 160 100"><rect width="160" height="100" fill="var(--sky2)"/><circle cx="80" cy="58" r="18" fill="var(--pick)" opacity=".85"/><rect x="0" y="58" width="160" height="42" fill="var(--sea)" opacity=".8"/><path d="M10 72c10-6 20 6 30 0s20 6 30 0 20 6 30 0 20 6 30 0 20 6 30 0" stroke="var(--paper)" stroke-width="2" fill="none"/></symbol>
+    <symbol id="s-food" viewBox="0 0 160 100"><rect width="160" height="100" fill="var(--sky2)"/><rect x="0" y="66" width="160" height="34" fill="var(--line)"/><ellipse cx="80" cy="66" rx="40" ry="10" fill="var(--paper)"/><circle cx="70" cy="62" r="7" fill="var(--hill)"/><circle cx="88" cy="61" r="6" fill="var(--pick)"/><path d="M120 30v36M128 30v36" stroke="var(--ink)" stroke-width="3"/></symbol>
+    <symbol id="s-market" viewBox="0 0 160 100"><rect width="160" height="100" fill="var(--sky1)"/><path d="M20 40h50l-6-14H26z" fill="var(--pick)"/><path d="M90 40h50l-6-14h-38z" fill="var(--sea)"/><rect x="24" y="40" width="42" height="34" fill="var(--paper)"/><rect x="94" y="40" width="42" height="34" fill="var(--paper)"/><rect x="0" y="74" width="160" height="26" fill="var(--hill)"/></symbol>
+    <symbol id="s-stage" viewBox="0 0 160 100"><rect width="160" height="100" fill="var(--ink)"/><path d="M0 0h70c-6 30-10 60-30 100H0z" fill="var(--pick)"/><path d="M160 0H90c6 30 10 60 30 100h40z" fill="var(--pick)"/><ellipse cx="80" cy="88" rx="30" ry="6" fill="var(--sky2)" opacity=".7"/><circle cx="80" cy="66" r="7" fill="var(--sky2)"/><rect x="74" y="72" width="12" height="16" rx="3" fill="var(--sky2)"/></symbol>
+    <symbol id="s-book" viewBox="0 0 160 100"><rect width="160" height="100" fill="var(--sky1)"/><rect x="0" y="74" width="160" height="26" fill="var(--hill)"/><ellipse cx="80" cy="76" rx="34" ry="9" fill="var(--pick)"/><path d="M50 62l30 6 30-6v-26l-30 6-30-6z" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><path d="M80 42v26" stroke="var(--ink)" stroke-width="2"/></symbol>
+    <symbol id="s-records" viewBox="0 0 160 100"><rect width="160" height="100" fill="var(--sky2)"/><rect x="0" y="80" width="160" height="20" fill="var(--line)"/><circle cx="62" cy="50" r="30" fill="var(--ink)"/><circle cx="62" cy="50" r="20" fill="none" stroke="var(--muted)" stroke-width="1"/><circle cx="62" cy="50" r="8" fill="var(--pick)"/><rect x="100" y="28" width="40" height="52" fill="var(--sea)"/><circle cx="120" cy="54" r="10" fill="var(--sky2)"/></symbol>
+    <symbol id="s-games" viewBox="0 0 160 100"><rect width="160" height="100" fill="var(--sky1)"/><rect x="34" y="34" width="92" height="44" rx="22" fill="var(--ink)"/><path d="M56 50v12M50 56h12" stroke="var(--paper)" stroke-width="4"/><circle cx="102" cy="52" r="5" fill="var(--pick)"/><circle cx="112" cy="60" r="5" fill="var(--hill)"/></symbol>
+    <symbol id="s-umbrella" viewBox="0 0 160 100"><rect width="160" height="100" fill="var(--sky2)"/><rect x="0" y="80" width="160" height="20" fill="var(--line)"/><path d="M40 52a28 22 0 0 1 56 0z" fill="var(--hill)"/><path d="M68 52v30" stroke="var(--ink)" stroke-width="2"/><path d="M92 58a24 18 0 0 1 48 0z" fill="var(--hill)"/><path d="M116 58v24" stroke="var(--ink)" stroke-width="2"/></symbol>
+    <symbol id="s-camera" viewBox="0 0 160 100"><rect width="160" height="100" fill="var(--sky1)"/><path d="M0 70 30 50 60 66 100 40 160 70V100H0z" fill="var(--sea)" opacity=".5"/><rect x="48" y="34" width="64" height="40" rx="6" fill="var(--ink)"/><rect x="58" y="28" width="16" height="8" fill="var(--ink)"/><circle cx="80" cy="54" r="12" fill="var(--sky2)"/><circle cx="80" cy="54" r="6" fill="var(--ink)"/></symbol>
+    <symbol id="s-bar" viewBox="0 0 160 100"><rect width="160" height="100" fill="var(--ink)"/><rect x="0" y="78" width="160" height="22" fill="var(--pick)" opacity=".7"/><circle cx="40" cy="20" r="6" fill="var(--sky2)"/><circle cx="120" cy="20" r="6" fill="var(--sky2)"/><path d="M80 18v26" stroke="var(--sky2)" stroke-width="2"/><ellipse cx="80" cy="56" rx="14" ry="20" fill="var(--sky2)"/><path d="M80 76v6" stroke="var(--sky2)" stroke-width="3"/></symbol>
+    <symbol id="s-lawn" viewBox="0 0 160 100"><rect width="160" height="100" fill="var(--ink)"/><circle cx="130" cy="16" r="2" fill="var(--paper)"/><circle cx="20" cy="22" r="1.5" fill="var(--paper)"/><rect x="52" y="14" width="76" height="40" fill="var(--paper)" opacity=".9"/><path d="M20 86 52 34v20z" fill="var(--sky2)" opacity=".35"/><rect x="0" y="70" width="160" height="30" fill="var(--hill)"/><rect x="40" y="76" width="30" height="8" rx="3" fill="var(--pick)"/><rect x="96" y="78" width="30" height="8" rx="3" fill="var(--sea)"/></symbol>
+    <symbol id="s-sauna" viewBox="0 0 160 100"><rect width="160" height="100" fill="var(--sky2)"/><rect x="0" y="76" width="160" height="24" fill="var(--sea)" opacity=".7"/><path d="M46 76V46l34-18 34 18v30z" fill="var(--pick)"/><rect x="72" y="54" width="16" height="22" fill="var(--ink)"/><path d="M60 20c-6-6 6-10 0-16M80 16c-6-6 6-10 0-16M100 20c-6-6 6-10 0-16" stroke="var(--paper)" stroke-width="2" fill="none"/></symbol>
+    <symbol id="s-lights" viewBox="0 0 160 100"><rect width="160" height="100" fill="var(--ink)"/><rect x="0" y="80" width="160" height="20" fill="var(--hill)" opacity=".6"/><circle cx="40" cy="50" r="14" fill="var(--sky2)" opacity=".8"/><circle cx="84" cy="40" r="20" fill="var(--sea)" opacity=".7"/><circle cx="124" cy="56" r="12" fill="var(--pick)" opacity=".8"/><rect x="36" y="64" width="8" height="16" fill="var(--muted)"/><rect x="80" y="60" width="8" height="20" fill="var(--muted)"/></symbol>
+    <symbol id="s-reader" viewBox="0 0 160 100"><rect width="160" height="100" fill="var(--sky1)"/><path d="M110 76V30a20 20 0 0 1 40 0v46z" fill="var(--hill)"/><rect x="0" y="76" width="160" height="24" fill="var(--line)"/><ellipse cx="66" cy="78" rx="30" ry="8" fill="var(--pick)"/><circle cx="66" cy="38" r="9" fill="var(--ink)"/><path d="M50 76c0-18 6-28 16-28s16 10 16 28z" fill="var(--ink)"/><path d="M54 58l12 4 12-4v10l-12 4-12-4z" fill="var(--paper)"/></symbol>
+    <symbol id="s-mic" viewBox="0 0 160 100"><rect width="160" height="100" fill="var(--sky2)"/><rect x="0" y="78" width="160" height="22" fill="var(--line)"/><rect x="74" y="20" width="16" height="28" rx="8" fill="var(--ink)"/><path d="M68 40a14 14 0 0 0 28 0" stroke="var(--ink)" stroke-width="3" fill="none"/><path d="M82 54v24" stroke="var(--ink)" stroke-width="3"/><rect x="104" y="58" width="34" height="20" fill="var(--pick)"/><rect x="108" y="50" width="30" height="8" fill="var(--sea)"/></symbol>
+    <symbol id="s-street" viewBox="0 0 160 100"><rect width="160" height="100" fill="var(--sky1)"/><rect x="32" y="12" width="26" height="64" fill="var(--pick)"/><rect x="102" y="8" width="26" height="68" fill="var(--sea)"/><rect x="38" y="22" width="6" height="8" fill="var(--sky2)"/><rect x="47" y="22" width="6" height="8" fill="var(--sky2)"/><rect x="108" y="18" width="6" height="8" fill="var(--sky2)"/><rect x="117" y="18" width="6" height="8" fill="var(--sky2)"/><path d="M58 76 66 40h28l8 36z" fill="var(--ink)" opacity=".75"/><path d="M80 44v6M80 56v6M80 68v6" stroke="var(--sky2)" stroke-width="2"/><rect x="0" y="76" width="160" height="24" fill="var(--hill)"/><path d="M62 64h14l-2-6h-10z" fill="var(--sky2)"/><rect x="63" y="64" width="12" height="10" fill="var(--paper)"/><circle cx="90" cy="62" r="4" fill="var(--paper)"/><rect x="87" y="66" width="7" height="10" rx="3" fill="var(--paper)"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header>
+    <small>Week of {{WEEK_OF}} · {{COVERS}}</small>
+    <h1>{{HEADLINE}}</h1>
+    <p class="intro">{{INTRO}}</p>
+  </header>
+  <div class="tl">
+{{GROUPS}}
+  </div>
+  <footer>
+    <span id="went-note" hidden>Tick "We went" on anything you went to, and next week's list learns from it.</span>
+    <span>Nothing here books, buys, follows or messages anyone for you.</span>
+    <ul>{{NOTES}}</ul>
+  </footer>
+</div>
+
+<script>
+(async () => {
+  // "We went" ticks live in the page's store, so the weekly routine can read the ticks.
+  const boxes = [...document.querySelectorAll(".went input")];
+  let db = null;
+  try { db = await window.claude?.use?.("db"); } catch (e) { db = null; }
+  if (!db) return; // no store here: the ticks stay hidden
+  document.getElementById("went-note").hidden = false;
+  const col = db.collection("went");
+  const byId = Object.fromEntries(boxes.map(b => [b.dataset.id, b]));
+  col.where("week", "==", "{{WEEK_KEY}}").onSnapshot(snap => {
+    snap.docs.forEach(d => { const b = byId[d.id]; if (b) b.checked = !!(d.data() || {}).went; });
+  }, () => {});
+  boxes.forEach(b => {
+    b.disabled = false;
+    b.addEventListener("change", async () => {
+      b.disabled = true;
+      try { await col.doc(b.dataset.id).set({ went: b.checked, week: "{{WEEK_KEY}}", title: b.dataset.title }); }
+      catch (e) { b.checked = !b.checked; }
+      b.disabled = false;
+    });
+  });
+})();
+</script>
